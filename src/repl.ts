@@ -8,10 +8,10 @@ export function cleanInput(input: string): string[] {
     .filter((word) => word !== "");
 }
 
-export function startREPL(state: State) {
+export async function startREPL(state: State) {
   state.readline.prompt();
 
-  state.readline.on("line", (line: string) => {
+  state.readline.on("line", async (line: string) => {
     const words = cleanInput(line);
     if (words.length === 0) {
       state.readline.prompt();
@@ -28,7 +28,7 @@ export function startREPL(state: State) {
     }
 
     try {
-      cmd.callback(state);
+      await cmd.callback(state);
     } catch (err) {
       console.log(err);
     }
