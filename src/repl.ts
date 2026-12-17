@@ -1,5 +1,4 @@
-import { createInterface } from "node:readline";
-import { getCommands } from "./command.js";
+import type { State } from "./state.js";
 
 export function cleanInput(input: string): string[] {
   return input
@@ -9,38 +8,31 @@ export function cleanInput(input: string): string[] {
     .filter((word) => word !== "");
 }
 
-export function startREPL() {
-  const commands = getCommands();
-  const rl = createInterface({
-    input: process.stdin,
-    output: process.stdout,
-    prompt: "> ",
-  });
+export function startREPL(state: State) {
+  state.readline.prompt();
 
-  rl.prompt();
-
-  rl.on("line", (line: string) => {
+  state.readline.on("line", (line: string) => {
     const words = cleanInput(line);
     if (words.length === 0) {
-      rl.prompt();
+      state.readline.prompt();
       return;
     }
 
     const commandName = words[0];
-    const cmd = commands[commandName];
+    const cmd = state.commands[commandName];
 
     if (!cmd) {
       console.log(`Unknown command: "${commandName}"`);
-      rl.prompt();
+      state.readline.prompt();
       return;
     }
 
     try {
-      cmd.callback(commands);
+      cmd.callback(state);
     } catch (err) {
       console.log(err);
     }
 
-    rl.prompt();
+    state.readline.prompt();
   });
 }
