@@ -13,10 +13,10 @@ export type State = {
 export type CLICommand = {
   name: string;
   description: string;
-  callback: (state: State) => Promise<void>;
+  callback: (state: State, ...args: string[]) => Promise<void>;
 };
 
-export function initState(): State {
+export function initState(cacheInterval: number = 300_000): State {
   const commands = getCommands();
   const rl = createInterface({
     input: process.stdin,
@@ -27,7 +27,7 @@ export function initState(): State {
   return {
     readline: rl,
     commands,
-    pokeapi: new PokeAPI(),
+    pokeapi: new PokeAPI(cacheInterval),
     nextLocationsURL: null,
     prevLocationsURL: null,
   };

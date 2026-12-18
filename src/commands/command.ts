@@ -2,6 +2,7 @@ import { commandExit } from "./command_exit.js";
 import { commandHelp } from "./command_help.js";
 import { commandMap } from "./command_map.js";
 import { commandMapb } from "./command_mapb.js";
+import { commandExplore } from "./command_explore.js";
 import { type CLICommand } from "../state.js";
 
 export function getCommands(): Record<string, CLICommand> {
@@ -25,6 +26,11 @@ export function getCommands(): Record<string, CLICommand> {
       name: "mapb",
       description: "Get the previous page of locations",
       callback: commandMapb,
+    },
+    explore: {
+      name: "explore",
+      description: "Explore a location",
+      callback: commandExplore,
     },
   };
 }
